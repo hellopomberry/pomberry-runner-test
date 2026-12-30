@@ -1,0 +1,19 @@
+name: Runner allocation diagnostic
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  runner-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm GitHub-hosted runner allocation
+        run: |
+          echo "GitHub-hosted runner successfully assigned."
+          echo "Runner: $RUNNER_NAME"
+          echo "OS: $RUNNER_OS"
